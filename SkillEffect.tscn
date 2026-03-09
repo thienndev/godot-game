@@ -66,6 +66,8 @@ _data = {
 [node name="SkillEffect" type="Area2D" unique_id=1279802791]
 z_index = 10
 position = Vector2(511, 318)
+collision_layer = 4
+collision_mask = 2
 script = ExtResource("1_xftfe")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=103654062 node_paths=PackedStringArray("TargetAnimPlayer")]

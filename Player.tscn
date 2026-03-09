@@ -187,8 +187,13 @@ _data = {
 &"run_player": SubResource("Animation_l6ohk")
 }
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3tkgg"]
+radius = 65.0
+height = 204.0
+
 [node name="Player" type="CharacterBody2D" unique_id=534371255]
 position = Vector2(557, 316)
+collision_mask = 3
 script = ExtResource("1_cxr5p")
 
 [node name="PlayerSprite" type="Sprite2D" parent="." unique_id=1764918836 node_paths=PackedStringArray("TargetAnimPlayer")]
@@ -224,3 +229,7 @@ script = ExtResource("7_hp6x6")
 script = ExtResource("8_3tkgg")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1227172732]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1252035624]
+position = Vector2(3, -1)
+shape = SubResource("CapsuleShape2D_3tkgg")
