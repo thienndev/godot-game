@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://b3iikril5fs6"]
+
+[ext_resource type="Texture2D" uid="uid://cofxhd5prbky6" path="res://tex_20011.png" id="1_bcql6"]
+[ext_resource type="Script" uid="uid://bh0f71k10h8ar" path="res://SkillEffect.cs" id="1_xftfe"]
+[ext_resource type="Script" uid="uid://duqw055l8rw38" path="res://SuperAutoAnimator.cs" id="2_xftfe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xftfe"]
+size = Vector2(168, 284)
+
+[sub_resource type="Animation" id="Animation_3p3l8"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [ExtResource("1_bcql6")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_adbew"]
+_data = {
+&"skill_fall": SubResource("Animation_3p3l8")
+}
+
+[node name="SkillEffect" type="Area2D" unique_id=1279802791]
+z_index = 10
+position = Vector2(511, 318)
+script = ExtResource("1_xftfe")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=103654062 node_paths=PackedStringArray("TargetAnimPlayer")]
+texture = ExtResource("1_bcql6")
+hframes = 3
+vframes = 2
+script = ExtResource("2_xftfe")
+TargetAnimPlayer = NodePath("../AnimationPlayer")
+AnimationName = "skill_fall"
+LoopAnimation = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1064833964]
+position = Vector2(-10, -16)
+shape = SubResource("RectangleShape2D_xftfe")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=206964657]
+libraries/ = SubResource("AnimationLibrary_adbew")

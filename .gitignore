@@ -1,0 +1,16 @@
+# Godot 4+ specific ignores
+.godot/
+*.translation
+
+# Godot 3 specific ignores
+.mono/
+export_presets.cfg
+
+# C# / .NET specific ignores
+bin/
+obj/
+*.csproj.user
+
+# OS generated files
+.DS_Store
+Thumbs.db
